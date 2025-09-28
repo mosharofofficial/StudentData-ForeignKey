@@ -1,0 +1,141 @@
+{% extends 'base.html' %} {% block head %}
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #121212;
+    color: #fff;
+    margin: 20px;
+  }
+
+  h2 {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .filter-bar {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+  }
+
+  select,
+  button,.button {
+    padding: 8px 12px;
+    border-radius: 5px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+  }
+
+  select {
+    background: #1f1f1f;
+    color: white;
+  }
+
+  button,.button {
+    background: #4caf50;
+    color: white;
+    cursor: pointer;
+    text-decoration:none;
+  }
+
+  button:hover,.button:hover {
+    background: #45a049;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+  }
+
+  th,
+  td {
+    padding: 12px;
+    text-align: left;
+  }
+
+  th {
+    background: #333;
+  }
+
+  tr:nth-child(even) {
+    background: #1e1e1e;
+  }
+
+  tr:nth-child(odd) {
+    background: #2b2b2b;
+  }
+</style>
+
+{% endblock %} {% block body %}
+
+<h2>Student List</h2>
+
+<form method="GET">
+  <!-- Filter Section -->
+  <div class="filter-bar">
+    <select name="sessionFilter">
+      <option value="">All Sessions</option>
+      {% for i in students %}
+      <option value="{{i.session.sessionName}}" {% if i.dept.session.sessionName == filters.sessionFilter %}
+        selected
+      {% endif %}>
+        {{i.session.sessionName}}
+      </option>
+      {% endfor %}
+    </select>
+
+    <select name="yearFilter">
+      <option value="">All Years</option>
+      {% for i in students %}
+      <option value="{{i.session.sessionYear}}" 
+      {% if i.session.sessionYear == filters.yearFilter %}
+        selected
+      {% endif %}
+        >{{i.session.sessionYear}}</option>
+      {% endfor %}
+    </select>
+
+    <select name="deptFilter">
+      <option value="">All Departments</option>
+      {% for i in students %}
+      <option value="{{i.dept.deptName}}" 
+      {% if i.dept.deptName == filters.deptFilter %}
+        selected
+      {% endif %}
+        >{{i.dept.deptName}}</option>
+      {% endfor %}
+    </select>
+
+    <button type="submit">Filter</button>
+    <a href='{% url "home" %}' class="button">Clear</a>
+  </div>
+</form>
+
+<!-- Table -->
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Roll</th>
+      <th>Email</th>
+      <th>Session</th>
+      <th>Department</th>
+    </tr>
+  </thead>
+  <tbody id="studentTable">
+    {% for i in students %}
+    <tr>
+      <td>{{i.name}}</td>
+      <td>{{i.roll}}</td>
+      <td>{{i.email}}</td>
+      <td>{{i.session}}</td>
+      <td>{{i.dept}}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock body %}

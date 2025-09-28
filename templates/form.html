@@ -1,0 +1,124 @@
+{% extends 'base.html' %} {% block head %}
+
+<style>
+  body {
+    margin: 0;
+    padding: 20px;
+    background: #121212;
+    font-family: Arial, sans-serif;
+    color: white;
+  }
+
+  h2 {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  form {
+    max-width: 500px;
+    margin: auto;
+    background: #1f1f1f;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  }
+
+  label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+  }
+
+  input,
+  select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 6px;
+    background: #2b2b2b;
+    color: white;
+    font-size: 14px;
+  }
+
+  input:focus,
+  select:focus {
+    outline: 2px solid #4caf50;
+  }
+
+  button {
+    margin-top: 20px;
+    padding: 12px;
+    width: 100%;
+    background: #4caf50;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  button:hover {
+    background: #45a049;
+  }
+</style>
+
+{% endblock head %} {% block body %}
+<h2>Add Student</h2>
+
+<form method="POST">
+  {% csrf_token %}
+
+  <label for="name">Name</label>
+  <input
+    type="text"
+    id="name"
+    name="name"
+    placeholder="Enter student name"
+    required
+  />
+
+  <label for="roll">Roll</label>
+  <input
+    type="text"
+    id="roll"
+    name="roll"
+    placeholder="Enter roll number"
+    required
+  />
+
+  <label for="email">Email</label>
+  <input
+    type="email"
+    id="email"
+    name="email"
+    placeholder="Enter email"
+    required
+  />
+
+  <label for="session">Session</label>
+  <select id="session" name="session" required>
+    <option value="">-- Select Session --</option>
+    {% for session in sessions %}
+    <option value="{{ session.id }}">
+      {{ session.sessionName }} - {{ session.sessionYear }}
+    </option>
+    {% endfor %}
+  </select>
+
+  {% comment %} <label for="year">Year</label>
+  <input type="text" id="year" name="year" placeholder="Enter Year" required />
+  {% endcomment %}
+
+  <label for="department">Department</label>
+  <select id="department" name="dept" required>
+    <option value="">-- Select Department --</option>
+    {% for dept in depts %}
+    <option value="{{ dept.id }}">{{ dept.deptName }}</option>
+    {% endfor %}
+  </select>
+
+  <button type="submit">Add Student</button>
+</form>
+{% endblock body %}
