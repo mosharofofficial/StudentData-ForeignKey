@@ -78,9 +78,9 @@
   <!-- Filter Section -->
   <div class="filter-bar">
     <select name="sessionFilter">
-      <option value="">All Sessions</option>
+      <option value="" selected>All Sessions</option>
       {% for i in students %}
-      <option value="{{i.session.sessionName}}" {% if i.dept.session.sessionName == filters.sessionFilter %}
+      <option value="{{i.session.sessionName}}" {% if i.session.sessionName == filters.sessionFilter %}
         selected
       {% endif %}>
         {{i.session.sessionName}}
@@ -89,7 +89,7 @@
     </select>
 
     <select name="yearFilter">
-      <option value="">All Years</option>
+      <option value="" selected>All Years</option>
       {% for i in students %}
       <option value="{{i.session.sessionYear}}" 
       {% if i.session.sessionYear == filters.yearFilter %}
@@ -100,7 +100,7 @@
     </select>
 
     <select name="deptFilter">
-      <option value="">All Departments</option>
+      <option value="" selected>All Departments</option>
       {% for i in students %}
       <option value="{{i.dept.deptName}}" 
       {% if i.dept.deptName == filters.deptFilter %}
